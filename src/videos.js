@@ -118,7 +118,7 @@ const VT={
  jFull:['Video completo','Full video','Vídeo completo'],jCmp:['Comparar','Compare','Comparar'],jAll:['Las 7 versiones','The 7 versions','As 7 versões'],jAI:['De low poly a IA','From low poly to AI','De low poly para IA'],jHow:['Cómo se hizo','How it was made','Como foi feito'],
  fullH:['El video completo','The full video','O vídeo completo'],
  fullP:['5 min 32 s: cada versión con su tarjeta de datos, las 7 a la vez en una grilla, los costos y cuál elegir.','5 min 32 s: each version with its data card, all 7 at once in a grid, the costs and which one to pick.','5 min 32 s: cada versão com seu cartão de dados, as 7 ao mesmo tempo numa grade, os custos e qual escolher.'],
- dl:['Descargar (47 MB)','Download (47 MB)','Baixar (47 MB)'],
+ dl:['Descargar (86 MB)','Download (86 MB)','Baixar (86 MB)'],
  sceneH:['La escena','The scene','A cena'],
  sceneP:['Un motociclista en una MT-07, de noche y con lluvia en una ciudad cyberpunk. Tres escapes que tiran fuego, se quita el casco, dice «BANKAI… PLUS!» con movimiento de labios, hace la V de la victoria, se le enciende el ojo con fuego anime y cierra con «Mantén tu corazón ardiendo». 12 planos, 720p, 24 cuadros por segundo y el mismo audio para todas.',
   'A rider on an MT-07 at night, in the rain, in a cyberpunk city. Three exhausts spitting fire, he takes off his helmet, says "BANKAI… PLUS!" with lip sync, flashes a victory sign, his eye lights up with anime fire and it closes on "Keep your heart burning" (in Spanish). 12 shots, 720p, 24 frames per second and the same audio for all of them.',
@@ -170,7 +170,7 @@ function showVideos(anchor){pageMode('vid');
   if(!vidBuilt){vidBuilt=true;const T=k=>esc(VL(VT[k]));
     const jump=[['vid-full','jFull'],['vid-cmp','jCmp'],['vid-all','jAll'],['vid-ai','jAI'],['vid-how','jHow']].map(j=>'<a href="#'+j[0]+'" data-vj="'+j[0]+'">'+T(j[1])+'</a>').join('');
     const rows=VERS.map(v=>'<tr><td><a href="#vv-'+v.id+'" data-vj="vv-'+v.id+'">'+esc(VL(v.n))+'</a></td><td>'+v.dim+'</td><td>'+esc(VN(v.ag))+(v.pre?' *':'')+'</td><td>'+esc(VN(v.re))+'</td><td><b>'+esc(VN(v.tot))+'</b></td><td>'+esc(v.tok)+'</td><td>'+esc(VL(v.mod))+'</td></tr>').join('');
-    const cards=VERS.map(v=>'<article class="vcard" id="vv-'+v.id+'">'+vvid(VID_V+v.id+'.mp4',VID_V+v.id+'.webp','',VL(v.n))+
+    const cards=VERS.map(v=>'<article class="vcard" id="vv-'+v.id+'">'+vvid(VID_V+v.id+'.mp4?v=2',VID_V+v.id+'.webp','',VL(v.n))+
       '<div class="vc-b"><div class="vc-h"><h3>'+esc(VL(v.n))+'</h3><span class="badge">'+v.dim+'</span></div><p class="vc-sub">'+esc(VL(v.sub))+'</p>'+
       '<div class="vstats">'+vstat(VT.sA,VN(v.ag),'a')+vstat(VT.sR,VN(v.re),'r')+vstat(VT.sT,VN(v.tot),'t')+vstat(VT.sK,v.tok,'k')+'</div>'+
       (v.pre?'<p class="vc-pre">'+esc(VL(v.pre))+'</p>':'')+
@@ -182,7 +182,7 @@ function showVideos(anchor){pageMode('vid');
     const G=VID_V+'guias/';
     $('#vid-body').innerHTML=
       '<nav class="vjump" aria-label="'+T('title')+'">'+jump+'</nav>'+
-      '<section class="gsec" id="vid-full"><h2>'+T('fullH')+'</h2><p>'+T('fullP')+'</p>'+vvid(VID_V+'completo.mp4',VID_V+'completo.webp','vfull',VL(VT.fullH))+'<p class="vdl"><a class="btn" href="'+VID_V+'completo.mp4" download>'+T('dl')+'</a></p></section>'+
+      '<section class="gsec" id="vid-full"><h2>'+T('fullH')+'</h2><p>'+T('fullP')+'</p>'+vvid(VID_V+'completo.mp4?v=2',VID_V+'completo.webp','vfull',VL(VT.fullH))+'<p class="vdl"><a class="btn" href="'+VID_V+'completo.mp4?v=2" download>'+T('dl')+'</a></p></section>'+
       '<section class="gsec"><h2>'+T('sceneH')+'</h2><p>'+T('sceneP')+'</p></section>'+
       '<section class="gsec" id="vid-cmp"><h2>'+T('cmpH')+'</h2><p>'+T('cmpP')+'</p><div class="tbl vtbl"><table><thead><tr><th>'+T('thV')+'</th><th>'+T('thT')+'</th><th>'+T('thA')+'</th><th>'+T('thR')+'</th><th>'+T('thTot')+'</th><th>'+T('thK')+'</th><th>'+T('thM')+'</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="vstar">'+T('star')+'</p>'+
         '<details class="acc"><summary>'+T('readH')+'</summary><div class="acc-b"><ul class="tips">'+VT.read.map(r=>'<li>'+esc(VL(r))+'</li>').join('')+'</ul></div></details></section>'+

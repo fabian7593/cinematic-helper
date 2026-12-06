@@ -54,7 +54,8 @@ Las traducciones están en `src/i18n/`:
 - `img/` tiene las imágenes de ejemplo. El botón **Imagen** aparece solo en los ejemplos que tienen foto en esta carpeta.
   - También tiene el ícono CH: `icon.svg`, más los PNG para pestaña, iOS y redes.
 - `videos/` tiene los videos de la sección *Videos con Claude*:
-  - van comprimidos para la web, todos por debajo de 50 MB;
+  - los 7 cortos van en su calidad original;
+  - el completo va recomprimido a 86 MB (2 Mbps), porque el original de 185 MB supera el límite de 100 MB de GitHub;
   - cada uno tiene su póster `.webp`;
   - `guias/` guarda los cuadros y el mapa de profundidad del ejemplo de video a video.
 - `src/` tiene las piezas con las que se arma `index.html`:
