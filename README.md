@@ -23,6 +23,14 @@ Qué incluye:
   - acepta personajes, lugares y productos escritos una sola vez, para mantener la consistencia (opcional);
   - traduce del español al inglés;
   - sugiere el plano siguiente.
+- **Videos con Claude** (`#videos`): la misma escena de 27,5 s hecha 7 veces por agentes de Claude Code, cada una con otra herramienta (Blender 3D, Blender 2D, Remotion 2D y 3D, Three.js low poly importado y básico, HTML Canvas 2D). Por cada una muestra:
+  - el video;
+  - cuánto tardó el agente, el render y el total;
+  - los tokens que gastó;
+  - las tecnologías y los modelos 3D que usó;
+  - cómo se hizo.
+
+  También incluye el video completo (5 min 32 s) y cómo pasar de un previo low poly a IA generativa con video a video.
 
 Se navega con un menú lateral, tiene tema claro y oscuro, y los detalles largos (fuentes, tablas, notas) quedan en plegables o en ventanas para no llenar la pantalla de texto.
 
@@ -44,13 +52,19 @@ Las traducciones están en `src/i18n/`:
 
 - `index.html` es el sitio completo, en un solo archivo. Lleva adentro los personajes 3D, las animaciones y todos los textos.
 - `img/` tiene las imágenes de ejemplo. El botón **Imagen** aparece solo en los ejemplos que tienen foto en esta carpeta.
+  - También tiene el ícono CH: `icon.svg`, más los PNG para pestaña, iOS y redes.
+- `videos/` tiene los videos de la sección *Videos con Claude*:
+  - van comprimidos para la web, todos por debajo de 50 MB;
+  - cada uno tiene su póster `.webp`;
+  - `guias/` guarda los cuadros y el mapa de profundidad del ejemplo de video a video.
 - `src/` tiene las piezas con las que se arma `index.html`:
   - estilos;
   - estructura de la página;
   - motor 3D;
   - demos;
   - datos de producción, herramientas y estilos;
-  - traducciones.
+  - traducciones;
+  - `videos.js`, con los datos y la página de *Videos con Claude*.
 
 Necesita conexión a internet para cargar three.js y las fuentes desde CDN.
 
@@ -99,3 +113,9 @@ Quedan fuera de la licencia MIT:
 - Animaciones con [three.js](https://threejs.org/).
 - Personajes y animaciones 3D de [Mixamo](https://www.mixamo.com/) (Adobe).
 - Imágenes de ejemplo generadas con ChatGPT.
+- Videos con Claude:
+  - modelos de Sketchfab (CC BY): MT-07 de Nell_A4, Cyberpunk City de mortalityrexotable y Motor Helmet de VerbeeckTom;
+  - sonidos de Freesound (CC BY): pointedjack y fastson;
+  - música hecha con Suno;
+  - voces de ElevenLabs;
+  - personaje hecho con VRoid.
