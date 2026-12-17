@@ -63,11 +63,11 @@ function loop(now){const dt=Math.min(.1,(now-last)/1000||0);last=now;const pumpe
   if(stageLive&&(playing||pumped)){if(playing)T+=dt;render();if(view==='home')updateNow()}requestAnimationFrame(loop)}
 
 /* ---------- vistas ---------- */
-const V={home:$('#v-home'),start:$('#v-start'),gloss:$('#v-gloss'),cat:$('#v-cat'),prod:$('#v-prod'),tools:$('#v-tools'),styles:$('#v-styles'),gen:$('#v-gen'),vid:$('#v-vid'),player:$('#v-player')};
-const SEC={home:'inicio',start:'empezar',gloss:'glosario',cat:'glosario',prod:'produccion',tools:'herramientas',styles:'estilos',gen:'generador',vid:'videos'};
+const V={home:$('#v-home'),start:$('#v-start'),gloss:$('#v-gloss'),cat:$('#v-cat'),prod:$('#v-prod'),tools:$('#v-tools'),styles:$('#v-styles'),gen:$('#v-gen'),vid:$('#v-vid'),code:$('#v-code'),player:$('#v-player')};
+const SEC={home:'inicio',start:'empezar',gloss:'glosario',cat:'glosario',prod:'produccion',tools:'herramientas',styles:'estilos',gen:'generador',vid:'videos',code:'videos-codigo'};
 const PSEC={ex:'glosario',prod:'produccion',tool:'herramientas',feat:'herramientas',style:'estilos',man:'glosario'};
 let view='home',curRoute='';
-function show(v){if(v!=='vid'&&V.vid)V.vid.querySelectorAll('video').forEach(x=>x.pause());for(const k in V)V[k].hidden=k!==v;view=v;document.body.dataset.mode=v==='player'&&mode==='man'?'manual':'';const sec=v==='player'?PSEC[mode]:SEC[v];
+function show(v){['vid','code'].forEach(k=>{if(v!==k&&V[k])V[k].querySelectorAll('video').forEach(x=>x.pause())});for(const k in V)V[k].hidden=k!==v;view=v;document.body.dataset.mode=v==='player'&&mode==='man'?'manual':'';const sec=v==='player'?PSEC[mode]:SEC[v];
   const dsec=v==='player'&&mode==='man'?'laboratorio':sec;document.querySelectorAll('.dr-nav .dr-a').forEach(a=>{if(a.dataset.nav===dsec)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   syncFig()}
 function pageMode(v){mode='page';show(v);if(typeof setReal==='function')setReal(null);mountStage(rig);stageLive=false}
@@ -182,7 +182,7 @@ const linkA=(r,t,cls)=>'<a'+(cls?' class="'+cls+'"':'')+' href="#'+r+'" data-r="
 /* ---------- inicio ---------- */
 $('#home-kicker').textContent=order.length+_t(' términos · ')+PROD.length+_t(' temas de producción · ')+TOOLS.length+_t(' herramientas · ')+STYLES.length+_t(' estilos');
 $('#home-steps').innerHTML=START.map((s,i)=>'<li><a href="#empezar-'+(i+1)+'" data-r="empezar-'+(i+1)+'"><span class="num">'+pad2(i+1)+'</span><span class="q"><b>'+esc(s.t)+'</b><span>'+esc(s.s)+'</span></span></a></li>').join('');
-$('#home-secs').innerHTML=SECS.map(s=>card(s[0],s[1],'',s[2],s[3])).join('');$('#home-vpromo').innerHTML=vidPromoHTML();$('#vid-intro').textContent=VL(VT.lead);
+$('#home-secs').innerHTML=SECS.map(s=>card(s[0],s[1],'',s[2],s[3])).join('');$('#home-vpromo').innerHTML=vidPromoHTML()+codePromoHTML();$('#vid-intro').textContent=VL(VT.lead);$('#code-intro').textContent=VL(CODT.lead);
 $('#gloss-intro').textContent=order.length+_t(' términos en ')+CATS.length+_t(' capítulos, en el orden en que conviene aprenderlos.');
 $('#start-intro').textContent=_t('Hacer video con IA se parece más a dirigir que a apretar un botón. Estos ')+START.length+_t(' pasos te llevan de cero a tu primer clip.');
 $('#start-steps').innerHTML=START.map((s,i)=>'<li class="gstep" id="empezar-'+(i+1)+'"><a class="gthumb" href="#'+s.links[0][0]+'" data-r="'+s.links[0][0]+'" aria-label="'+esc(s.links[0][1])+'"><span class="thumb" data-thumb="'+th(s.demo)+_t('"></span></a><div class="gbody"><span class="num">Paso ')+(i+1)+_t(' de ')+START.length+'</span><h2>'+esc(s.t)+'</h2><p class="lead">'+esc(s.s)+'</p>'+
@@ -705,7 +705,7 @@ function route0(h){h=(h||'').replace(/^#/,'')||'inicio';curRoute=h;
   else if(h.indexOf('guia-')===0){const id=h.slice(5);if(PBY[id])showProd(id);else if(TBY[id])showTool(id);else showProdIndex()}
   else if(h==='herramientas')showToolsIndex();else if(h.indexOf('h-')===0&&TBY[h.slice(2)])showTool(h.slice(2));else if(h.indexOf('f-')===0&&FEATS[h.slice(2)])showFeat(h.slice(2));
   else if(h==='estilos')showStylesIndex();else if(h.indexOf('e-')===0&&SBY[h.slice(2)])showStyle(h.slice(2));
-  else if(h==='generador')showGen();else if(h==='videos'||h==='videos-ia'||h==='videos-claude')showVideos(h==='videos-ia'?'vid-ai':h==='videos-claude'?'vid-how':'');else if(byId[h]&&CATN[byId[h].cat])showTerm(h);else showHome()}
+  else if(h==='generador')showGen();else if(h==='videos-codigo')showCode();else if(h==='videos'||h==='videos-ia'||h==='videos-claude')showVideos(h==='videos-ia'?'vid-ai':h==='videos-claude'?'vid-how':'');else if(byId[h]&&CATN[byId[h].cat])showTerm(h);else showHome()}
 function route(h){route0(h);updBack()}
 /* historial: atrás del navegador, botón Volver y posición de scroll. Si el navegador no deja escribir el historial (algunos visores), se usa una pila propia */
 let pushOK=true;const NAV=[];
@@ -759,7 +759,7 @@ document.addEventListener('change',e=>{const s=e.target.closest('select[data-var
 
 /* ---------- búsqueda ---------- */
 const qIn=$('#q'),qRes=$('#qres');
-const SIDX=[].concat([{k:norm('videos claude blender remotion three.js threejs html canvas low poly video a video video to video ia generativa comparativa tokens render '+VL(VT.title)+' '+VL(VT.jAI)),t:VL(VT.title),s:VL(VT.promoP).slice(0,60)+'…',r:'videos'},{k:norm('low poly ia generativa video a video video to vídeo guia profundidad higgsfield runway '+VL(VT.aiH)),t:VL(VT.aiH),s:VL(VT.title),r:'videos-ia'}],CATS.map((c,i)=>({k:norm(c[1]),t:pad2(i+1)+' '+c[1],s:_t('Capítulo del glosario'),r:'c-'+c[0]})),
+const SIDX=[].concat([{k:norm('videos claude blender remotion three.js threejs html canvas low poly video a video video to video ia generativa comparativa tokens render '+VL(VT.title)+' '+VL(VT.jAI)),t:VL(VT.title),s:VL(VT.promoP).slice(0,60)+'…',r:'videos'},{k:norm('low poly ia generativa video a video video to vídeo guia profundidad higgsfield runway '+VL(VT.aiH)),t:VL(VT.aiH),s:VL(VT.title),r:'videos-ia'},{k:norm('hecho con codigo programado claude python blender skia sin ia generativa interstellar agujero negro ari orbi divulgacion explicador infografia motion graphics procedural made with code feito com codigo showreel 11 estilos '+VL(CODT.title)+' '+CODEV.map(v=>VL(v.n)+' '+v.caps.map(c=>VL(c[2])).join(' ')).join(' ')),t:VL(CODT.title),s:VL(CODT.promoP).slice(0,60)+'…',r:'videos-codigo'}],CATS.map((c,i)=>({k:norm(c[1]),t:pad2(i+1)+' '+c[1],s:_t('Capítulo del glosario'),r:'c-'+c[0]})),
   order.map(d=>({k:norm(d.es+' '+d.en+' '+(d.alias||'')+' '+(d.ref||'')),t:d.es,s:_t('Glosario · ')+CATN[d.cat],r:d.id})),
   PCH.map(c=>({k:norm(c.n+' '+c.d),t:c.num+' '+c.n,s:_t('Etapa de producción'),r:'pc-'+c.id})),
   PROD.map(p=>({k:norm(p.t+' '+p.lead+' '+PCHB[p.ch].n),t:p.t,s:_t('Producción · ')+PCHB[p.ch].n,r:'p-'+p.id})),

@@ -28,6 +28,7 @@
     <a class="dr-a" href="#generador" data-r="generador" data-nav="generador"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L15 9"/><path d="M14 4v3M19 9h-3M17.5 5.5l-2 2M18 3.5l.4 1M21 7l-1 .4"/><path d="M13 8l3 3"/></svg><span>Generador de prompts</span></a>
     <a class="dr-a" href="#laboratorio" data-r="laboratorio" data-nav="laboratorio"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="11" rx="2"/><path d="M16 11l5-3v9l-5-3"/><circle cx="8" cy="12.5" r="2.3"/></svg><span>Laboratorio de cámara</span></a>
     <a class="dr-a" href="#videos" data-r="videos" data-nav="videos"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.2v5.6l4.6-2.8z"/><path d="M3 9h2M3 15h2M19 9h2M19 15h2"/></svg><span>Videos con Claude</span></a>
+    <a class="dr-a" href="#videos-codigo" data-r="videos-codigo" data-nav="videos-codigo"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9.5 9.5L7 12l2.5 2.5M14.5 9.5L17 12l-2.5 2.5"/></svg><span>Hecho con código</span></a>
   </nav>
   <div class="dr-foot"><button type="button" class="dr-link" data-about><svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Sobre el proyecto</span></button><a class="dr-link" href="https://github.com/fabian7593/cinematic-helper" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Código en GitHub</span></a></div>
 </aside>
@@ -162,6 +163,15 @@
     <div class="vbody" id="vid-body"></div>
   </section>
 
+  <section class="view" id="v-code" hidden aria-labelledby="h-code">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="Ruta"><a href="#inicio" data-r="inicio">Inicio</a><span aria-hidden="true">›</span><span aria-current="page">Hecho con código</span></nav>
+      <h1 id="h-code">Hecho con código</h1>
+      <p id="code-intro"></p>
+    </div>
+    <div class="vbody" id="code-body"></div>
+  </section>
+
   <section class="view" id="v-player" hidden>
     <nav class="crumbs" id="crumbs" aria-label="Ruta"></nav>
     <div class="layout">
@@ -228,7 +238,7 @@
       </ul>
     </div>
     <nav class="f-col" aria-labelledby="f-learn"><h2 id="f-learn">Aprender</h2><a href="#empezar" data-r="empezar">Empezá acá</a><a href="#glosario" data-r="glosario">Glosario</a><a href="#produccion" data-r="produccion">Producción</a><a href="#laboratorio" data-r="laboratorio">Laboratorio de cámara</a></nav>
-    <nav class="f-col" aria-labelledby="f-make"><h2 id="f-make">Crear</h2><a href="#herramientas" data-r="herramientas">Herramientas</a><a href="#estilos" data-r="estilos">Estilos</a><a href="#generador" data-r="generador">Generador de prompts</a><a href="#videos" data-r="videos">Videos con Claude</a></nav>
+    <nav class="f-col" aria-labelledby="f-make"><h2 id="f-make">Crear</h2><a href="#herramientas" data-r="herramientas">Herramientas</a><a href="#estilos" data-r="estilos">Estilos</a><a href="#generador" data-r="generador">Generador de prompts</a><a href="#videos" data-r="videos">Videos con Claude</a><a href="#videos-codigo" data-r="videos-codigo">Hecho con código</a></nav>
     <div class="f-col"><h2>Proyecto</h2><button type="button" class="f-btn" data-about>Sobre el proyecto</button><a href="https://github.com/fabian7593/cinematic-helper" target="_blank" rel="noopener">Código en GitHub</a><a href="https://github.com/fabian7593/cinematic-helper/blob/main/LICENSE" target="_blank" rel="noopener">Licencia MIT</a></div>
   </div>
   <div class="wrap foot-bottom">

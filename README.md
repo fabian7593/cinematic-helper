@@ -31,6 +31,9 @@ Qué incluye:
   - cómo se hizo.
 
   También incluye el video completo (5 min 32 s) y cómo pasar de un previo low poly a IA generativa con video a video.
+- **Hecho con código** (`#videos-codigo`): videos completos que Claude hizo programando, sin imagen ni video de IA generativa. Cada uno lleva sus datos y cómo se hizo:
+  - *¿Qué puedo hacer con video?* (2 min): 11 estilos; se ve en la página y cada estilo salta a su momento;
+  - *¿Interstellar es ciencia real?* (8 min 4 s): 9 ejemplos de lo que se puede hacer, cada uno con su enlace al minuto en YouTube.
 
 Se navega con un menú lateral, tiene tema claro y oscuro, y los detalles largos (fuentes, tablas, notas) quedan en plegables o en ventanas para no llenar la pantalla de texto.
 
@@ -57,7 +60,8 @@ Las traducciones están en `src/i18n/`:
   - los 7 cortos van en su calidad original;
   - el completo va recomprimido a 86 MB (2 Mbps), porque el original de 185 MB supera el límite de 100 MB de GitHub;
   - cada uno tiene su póster `.webp`;
-  - `guias/` guarda los cuadros y el mapa de profundidad del ejemplo de video a video.
+  - `guias/` guarda los cuadros y el mapa de profundidad del ejemplo de video a video;
+  - `codigo/` guarda las imágenes de *Hecho con código* y el video de los 11 estilos (84 MB, calidad original); el de Interstellar está en YouTube.
 - `src/` tiene las piezas con las que se arma `index.html`:
   - estilos;
   - estructura de la página;
@@ -65,7 +69,8 @@ Las traducciones están en `src/i18n/`:
   - demos;
   - datos de producción, herramientas y estilos;
   - traducciones;
-  - `videos.js`, con los datos y la página de *Videos con Claude*.
+  - `videos.js`, con los datos y la página de *Videos con Claude*;
+  - `videos-codigo.js`, con los datos y la página de *Hecho con código* (para sumar un video, se agrega un objeto a `CODEV`).
 
 Necesita conexión a internet para cargar three.js y las fuentes desde CDN.
 
