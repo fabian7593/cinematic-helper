@@ -3,7 +3,7 @@
    Los textos van en [español, inglés, portugués] y se eligen con el idioma de la página.
    Los videos están en videos/ (versiones web livianas, 720p). */
 const VL=a=>{const L=window.__LANG;return L==='en'?a[1]:L==='pt'?a[2]:a[0]};
-const VID_V='videos/';
+const VID_V='videos/',VID_M='Claude Opus 5.5'; /* modelo que hizo estos videos */
 const VN=x=>window.__LANG==='en'?String(x).replace(/(\d),(\d)/g,'$1.$2'):x; /* 9,5 min -> 9.5 min en inglés */
 const VERS=[
  {id:'threejs_lowpoly_basico',n:['Low poly básico','Basic low poly','Low poly básico'],dim:'3D',min:10,
@@ -164,7 +164,7 @@ const VT={
 const vbyId=Object.fromEntries(VERS.map(v=>[v.id,v]));
 const vvid=(src,poster,cls,label)=>'<video class="'+(cls||'')+'" controls playsinline preload="none" poster="'+poster+'" aria-label="'+esc(label)+'"><source src="'+src+'" type="video/mp4"></video>';
 const vstat=(l,v,c)=>'<div class="vstat '+c+'"><span>'+esc(VL(l))+'</span><b>'+esc(v)+'</b></div>';
-function vidPromoHTML(){return '<a class="vpromo" href="#videos" data-r="videos"><img src="'+VID_V+'completo.webp" alt="" loading="lazy" width="1280" height="720"><span class="vp-b"><span class="badge">'+esc(VL(VT.promoK))+'</span><b>'+esc(VL(VT.promoT))+'</b><span>'+esc(VL(VT.promoP))+'</span></span></a>'}
+function vidPromoHTML(){return '<a class="vpromo half" href="#videos" data-r="videos"><img src="'+VID_V+'completo.webp" alt="" loading="lazy" width="1280" height="720"><span class="vp-b"><span class="bdgs"><span class="badge">'+VID_M+'</span></span><b>'+esc(VL(VT.promoT))+'</b><span>'+esc(VL(VT.promoP))+'</span></span></a>'}
 let vidBuilt=false;
 function showVideos(anchor){pageMode('vid');
   if(!vidBuilt){vidBuilt=true;const T=k=>esc(VL(VT[k]));
@@ -181,7 +181,7 @@ function showVideos(anchor){pageMode('vid');
     const links=[['f-v2v',_t('Video a video')],['f-motion',_t('Transferencia de movimiento')],['h-runway','Runway'],['h-luma','Luma'],['h-kling','Kling'],['h-higgsfield','Higgsfield']].filter(l=>l[0].indexOf('f-')===0?FEATS[l[0].slice(2)]:TBY[l[0].slice(2)]);
     const G=VID_V+'guias/';
     $('#vid-body').innerHTML=
-      '<nav class="vjump" aria-label="'+T('title')+'">'+jump+'</nav>'+
+      '<p class="bdgs"><span class="badge">'+VID_M+'</span></p><nav class="vjump" aria-label="'+T('title')+'">'+jump+'</nav>'+
       '<section class="gsec" id="vid-full"><h2>'+T('fullH')+'</h2><p>'+T('fullP')+'</p>'+vvid(VID_V+'completo.mp4?v=2',VID_V+'completo.webp','vfull',VL(VT.fullH))+'<p class="vdl"><a class="btn" href="'+VID_V+'completo.mp4?v=2" download>'+T('dl')+'</a></p></section>'+
       '<section class="gsec"><h2>'+T('sceneH')+'</h2><p>'+T('sceneP')+'</p></section>'+
       '<section class="gsec" id="vid-cmp"><h2>'+T('cmpH')+'</h2><p>'+T('cmpP')+'</p><div class="tbl vtbl"><table><thead><tr><th>'+T('thV')+'</th><th>'+T('thT')+'</th><th>'+T('thA')+'</th><th>'+T('thR')+'</th><th>'+T('thTot')+'</th><th>'+T('thK')+'</th><th>'+T('thM')+'</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="vstar">'+T('star')+'</p>'+

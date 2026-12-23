@@ -31,9 +31,16 @@ Qué incluye:
   - cómo se hizo.
 
   También incluye el video completo (5 min 32 s) y cómo pasar de un previo low poly a IA generativa con video a video.
-- **Hecho con código** (`#videos-codigo`): videos completos que Claude hizo programando, sin imagen ni video de IA generativa. Cada uno lleva sus datos y cómo se hizo:
+- **Hecho con código** (`#videos-codigo`): videos completos que Claude hizo programando, sin imagen ni video de IA generativa. Cada uno lleva sus datos, el modelo que lo hizo y cómo se hizo:
+  - *Un píxel: 18 estilos* (5 min 56 s, Claude Opus 5.6): 18 maneras de animar con código, de tipografía a una PC gaming realista que se desarma; cada estilo salta a su momento;
   - *¿Qué puedo hacer con video?* (2 min): 11 estilos; se ve en la página y cada estilo salta a su momento;
   - *¿Interstellar es ciencia real?* (8 min 4 s): 9 ejemplos de lo que se puede hacer, cada uno con su enlace al minuto en YouTube.
+- **Skills para animar** (`#skills`): el plugin gratis [cinematic-skills](https://github.com/fabian7593/cinematic-skills), con 20 skills para hacer esos videos con Claude o ChatGPT. Trae:
+  - cómo instalarlo y los `.zip` para bajar (el plugin completo y cada skill);
+  - la tabla de estilos: para qué sirve cada uno, cómo se llama su skill y cuánto tardó en renderizar;
+  - un prompt por estilo, con la skill y sin ella, y prompts para contar una historia;
+  - el registro de qué modelo hizo cada video.
+- **Tecnologías** (`#tecnologias`): cada tecnología del video de 18 estilos (ISPC, Canvas, Three.js, Blender, ray marching…) explicada en palabras simples.
 
 Se navega con un menú lateral, tiene tema claro y oscuro, y los detalles largos (fuentes, tablas, notas) quedan en plegables o en ventanas para no llenar la pantalla de texto.
 
@@ -55,13 +62,14 @@ Las traducciones están en `src/i18n/`:
 
 - `index.html` es el sitio completo, en un solo archivo. Lleva adentro los personajes 3D, las animaciones y todos los textos.
 - `img/` tiene las imágenes de ejemplo. El botón **Imagen** aparece solo en los ejemplos que tienen foto en esta carpeta.
-  - También tiene el ícono CH: `icon.svg`, más los PNG para pestaña, iOS y redes.
+  - También tiene el logo, una claqueta con el botón de play: `icon.svg`, más los PNG para pestaña, iOS y redes.
 - `videos/` tiene los videos de la sección *Videos con Claude*:
   - los 7 cortos van en su calidad original;
   - el completo va recomprimido a 86 MB (2 Mbps), porque el original de 185 MB supera el límite de 100 MB de GitHub;
   - cada uno tiene su póster `.webp`;
   - `guias/` guarda los cuadros y el mapa de profundidad del ejemplo de video a video;
-  - `codigo/` guarda las imágenes de *Hecho con código* y el video de los 11 estilos (84 MB, calidad original); el de Interstellar está en YouTube.
+  - `codigo/` guarda las imágenes de *Hecho con código*, el video de los 18 estilos (93 MB, recomprimido a 2 Mbps porque el original pesa 341 MB) y el de los 11 estilos (84 MB, calidad original); el de Interstellar está en YouTube.
+- `descargas/` tiene los `.zip` de las skills. Salen del repositorio `cinematic-skills` con `python tools/pack.py <esta carpeta>/descargas`.
 - `src/` tiene las piezas con las que se arma `index.html`:
   - estilos;
   - estructura de la página;
@@ -70,7 +78,8 @@ Las traducciones están en `src/i18n/`:
   - datos de producción, herramientas y estilos;
   - traducciones;
   - `videos.js`, con los datos y la página de *Videos con Claude*;
-  - `videos-codigo.js`, con los datos y la página de *Hecho con código* (para sumar un video, se agrega un objeto a `CODEV`).
+  - `videos-codigo.js`, con los datos y la página de *Hecho con código* (para sumar un video, se agrega un objeto a `CODEV`);
+  - `skills.js`, con las páginas *Skills para animar* y *Tecnologías* (para sumar un estilo, se agrega un objeto a `SKS`; para sumar una tecnología, a `TEC`).
 
 Necesita conexión a internet para cargar three.js y las fuentes desde CDN.
 

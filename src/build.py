@@ -34,7 +34,7 @@ if 'const REALIMG=new Set([]);' in ui:
 head = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         '<title>Cinematic Helper</title>\n'
-        # ícono CH (claqueta) en img/: SVG para navegadores modernos, PNG para el resto y para iOS
+        # logo (claqueta con play) en img/: SVG para navegadores modernos, PNG para el resto y para iOS
         '<link rel="icon" href="img/icon.svg" type="image/svg+xml">\n<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">\n'
         '<link rel="apple-touch-icon" href="img/apple-touch-icon.png">\n<meta name="theme-color" content="#236467">\n'
         '<meta property="og:title" content="Cinematic Helper">\n<meta property="og:image" content="https://fabian7593.github.io/cinematic-helper/img/icon-512.png">\n'
@@ -53,6 +53,6 @@ i18n = ('<script>window.__I18N=' + q('dict.json') + ';window.__I18N_OVR=' + q('o
         '<script>' + rd('i18n_rt.js') + '</script>\n')
 walk = "\nif(window.__LANG!=='es'){[D,PROD_CH,PROD,TOOLS,FEATS,SYNTAX,RANK,STYLE_GROUPS,STYLES,STYLE_LOCK,STYLE_TOOLFMT].forEach(o=>{try{_tWalk(o)}catch(e){}})}\n"
 body = (rd('markup.html') + i18n + rigs + es + eng + rd('demos-v1.js') + rd('demos-v2.js') + rd('demos-v3.js') + rd('demos-v4.js')
-        + rd('data-prod.js') + rd('data-tools.js') + rd('data-styles.js') + walk + tail + rd('videos.js') + rd('videos-codigo.js') + ui)
+        + rd('data-prod.js') + rd('data-tools.js') + rd('data-styles.js') + walk + tail + rd('videos.js') + rd('videos-codigo.js') + rd('skills.js') + ui)
 open(ROOT + 'index.html', 'w', encoding='utf-8').write(head + body + '\n</body>\n</html>\n')
 print('index.html', len(head + body) // 1024, 'KB ·', len(keys), 'imágenes')
